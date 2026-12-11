@@ -1,15 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8"/>
-        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-        <title>SMart Medicine tracker</title>
-        <link rel="stylesheet" href="./style.css"/>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Medicine &amp; Expiry Tracker</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="top">
+        <div>
+          <h1>Smart Medicine &amp; Expiry Tracker</h1>
+          <p class="sub">Daily doses, stock countdown, expiry flags, and caregiver view</p>
+        </div>
+        <div class="roles" role="group" aria-label="View mode">
+          <button id="patientBtn" class="tab active" type="button">Patient</button>
+          <button id="caregiverBtn" class="tab" type="button">Caregiver</button>
+        </div>
+      </header>
 
-    </head>
-    <body>
-        <h1>SMart medicine tracker</h1>
-        <p id="status">Waiting for JS...</p>
-        <script type="module" src="./app.js"></script>
-    </body>
+      <section id="alertBanner" class="banner" hidden></section>
+
+      <section id="addSection" class="card">
+        <h2>Add medicine</h2>
+        <form id="medForm" class="form">
+          <input id="name" type="text" placeholder="Medicine name (e.g. Dolo 650)" required />
+          <input id="dosage" type="text" placeholder="Dosage (e.g. 1 tab after lunch)" required />
+          <input id="time" type="time" value="09:00" required />
+          <input id="stock" type="number" min="0" value="10" placeholder="Tablets left" required />
+          <input id="expiry" type="date" required />
+          <label class="check">
+            <input id="critical" type="checkbox" />
+            Critical dose
+          </label>
+          <button class="btn primary" type="submit">Add</button>
+        </form>
+      </section>
+
+      <section class="toolbar">
+        <div class="filters">
+          <button class="chip active" data-filter="all" type="button">All</button>
+          <button class="chip" data-filter="warning" type="button">Restock / Discard</button>
+        </div>
+        <div class="actions">
+          <button id="newDayBtn" class="btn" type="button">Reset daily doses</button>
+          <button id="demoBtn" class="btn" type="button">Load demo data</button>
+        </div>
+      </section>
+
+      <section id="medList" class="list"></section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
 </html>
