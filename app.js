@@ -1,5 +1,29 @@
 
 const STORAGE_KEY = "smart_med_tracker_v1";
+const LOG_KEY="smart_med_tracker_v1";
+let logs=JSON.parse(localStorage.getItem(LOG_KEY||"{}"));
+
+function saveLogs(){
+  localStorage.setItem(LOG_KEY,JSON.stringify(logs));
+}
+
+function renderLogs(){
+  const box=document.getElementById("log-list");
+  if(!logs.length){
+    box.InnerHtML='<div class="meta">No doses logged yet.</div>';
+    return;
+  }
+  box.innerHTML = logs.map((entry) => `
+    <div class="log-item">
+      <span><strong>${escapeHtml(entry.name)}</strong> — ${entry.stockLeft} left</span>
+      <span class="log-time">${escapeHtml(entry.takenAt)}</span>
+    </div>
+  `).join("");
+}
+
+  
+  
+
 let role = "patient";
 let filter = "all";
 
@@ -170,6 +194,13 @@ document.getElementById("medList").addEventListener("click", (e) => {
   if (btn.dataset.action === "take" && !med.taken && med.stock > 0) {
     med.taken = true;
     med.stock -= 1;
+    logs.unshift({
+      name:med.name,
+      stockLeft:med.stock,
+      takenAt:new Date().toLocaleString([], {day:"2-digit", month: "short", hour: "2-digit", minute: "2-digit"})
+    });
+    saveLogs();
+
   } else if (btn.dataset.action === "delete") {
     meds = meds.filter((m) => m.id !== btn.dataset.id);
   }
@@ -192,5 +223,10 @@ document.getElementById("demoBtn").addEventListener("click", () => {
 });
 
 document.getElementById("expiry").value = shiftDays(60);
+document.getElementById("clearLogsBtn").addEventListener("click",()=>{
+  logs=[];
+  saveLogs();
+  renderLogs();
+});
 render();
 

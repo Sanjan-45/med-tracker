@@ -169,3 +169,34 @@ h2 {
   background: #dcfce7;
   color: #166534;
 }
+
+.log-section{
+  margin-top:24px;
+}
+
+.log-section h2{
+  margin:0;
+}
+
+.log-list{
+  margin-top:12px;
+  display:flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.log-item{
+  display:flex;
+  flex-wrap:warp;
+  justify-content: space-between;
+  gap:8px;
+  padding:8px,10px;
+  background:#182026;
+  border:1px solid #e4e7eb;
+  border-radius:8px;
+  font-size:0.88rem;
+}
+
+.log-time{
+  color:#52606d
+}
